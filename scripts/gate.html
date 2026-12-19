@@ -18,7 +18,7 @@ async function open_(pw){const k=await crypto.subtle.importKey('raw',new TextEnc
 const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:dec(D.s),iterations:ITER,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
 const buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:dec(D.i)},key,dec(D.c));return new TextDecoder().decode(buf);}
 async function run(pw,remember){const b=document.getElementById('go'),e=document.getElementById('err');b.disabled=true;b.textContent='Abriendo…';e.textContent='';
-try{if(!crypto||!crypto.subtle)throw new Error('nosub');const html=await open_(pw);if(remember)localStorage.setItem('astral.pw',pw);document.open();document.write(html);document.close();}
+try{if(!crypto||!crypto.subtle)throw new Error('nosub');const html=await open_(pw);if(remember)localStorage.setItem('astral.pw',pw);window.__PW=pw;document.open();document.write(html);document.close();}
 catch(x){localStorage.removeItem('astral.pw');b.disabled=false;b.textContent='Entrar';e.textContent=x.message==='nosub'?'Abrí esta página con https.':'Clave incorrecta';}}
 document.getElementById('f').addEventListener('submit',ev=>{ev.preventDefault();run(document.getElementById('pw').value,document.getElementById('rm').checked)});
 const saved=localStorage.getItem('astral.pw');if(saved)run(saved,true);

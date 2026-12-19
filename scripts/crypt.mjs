@@ -13,7 +13,7 @@ async function enc(buf) { const salt = crypto.getRandomValues(new Uint8Array(16)
 const cmd = process.argv[2];
 if (cmd === 'build') {
   const r = f => readFileSync('src/' + f, 'utf8');
-  const order = ['astronomy.min', 'natal', 'guia', 'astro', 'core', 'v_hoy', 'v_plan', 'v_mapa', 'main'];
+  const order = ['astronomy.min', 'natal', 'guia', 'astro', 'core', 'v_hoy', 'v_plan', 'v_mapa', 'sync', 'main'];
   const icon = 'data:image/svg+xml;base64,' + b64(readFileSync('src/icon.svg'));
   let html = r('index.html').replace('<link rel="stylesheet" href="css/styles.css">', () => '<style>' + r('css/styles.css') + '</style>')
     .replace(/<link rel="manifest"[^>]*>\n?/, '').replace('href="icon.svg"', `href="${icon}"`)
