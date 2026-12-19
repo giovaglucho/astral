@@ -1,0 +1,4 @@
+# El código fuente en claro NO se versiona (contiene datos personales). Se guarda cifrado en src.enc
+src/
+node_modules/
+*.png

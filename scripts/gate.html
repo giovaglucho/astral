@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0d0b1e"><title>Astral</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(900px 500px at 70% -10%,#2b1f5c66,transparent),#0d0b1e;color:#ece8ff;font:16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:20px}
+.box{width:100%;max-width:360px;background:#1d1a3d;border:1px solid #2e2a5c;border-radius:20px;padding:28px 24px;text-align:center}
+.star{font-size:44px;color:#ffd27a}h1{margin:6px 0 4px;font-size:22px}p{color:#9d98c9;font-size:14px;margin:0 0 18px}
+input[type=password],input[type=text]{width:100%;background:#12102b;color:#ece8ff;border:1px solid #2e2a5c;border-radius:12px;padding:12px;font:inherit;text-align:center;letter-spacing:1px}
+button{width:100%;margin-top:12px;background:#c9a7ff;color:#1a1033;border:0;border-radius:12px;padding:12px;font-weight:700;font-size:16px;cursor:pointer}button:disabled{opacity:.6}
+label{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px;font-size:13px;color:#9d98c9}label input{width:auto}.err{color:#ff7a8a;min-height:20px;margin-top:10px;font-size:14px}
+</style></head><body>
+<form class="box" id="f" autocomplete="off"><div class="star">✦</div><h1>Astral</h1><p>Ingresá tu clave personal</p>
+<input id="pw" type="password" placeholder="Clave" autofocus autocomplete="current-password" aria-label="Clave"><label><input id="rm" type="checkbox"> Recordarme en este dispositivo</label>
+<button id="go" type="submit">Entrar</button><div class="err" id="err" role="alert"></div></form>
+<script>
+const D=__DATA__,ITER=__ITER__;
+const norm=s=>s.trim().replace(/\s+/g,' ').toUpperCase(),dec=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+async function open_(pw){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(norm(pw)),'PBKDF2',false,['deriveKey']);
+const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:dec(D.s),iterations:ITER,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
+const buf=await crypto.subtle.decrypt({name:'AES-GCM',iv:dec(D.i)},key,dec(D.c));return new TextDecoder().decode(buf);}
+async function run(pw,remember){const b=document.getElementById('go'),e=document.getElementById('err');b.disabled=true;b.textContent='Abriendo…';e.textContent='';
+try{if(!crypto||!crypto.subtle)throw new Error('nosub');const html=await open_(pw);if(remember)localStorage.setItem('astral.pw',pw);document.open();document.write(html);document.close();}
+catch(x){localStorage.removeItem('astral.pw');b.disabled=false;b.textContent='Entrar';e.textContent=x.message==='nosub'?'Abrí esta página con https.':'Clave incorrecta';}}
+document.getElementById('f').addEventListener('submit',ev=>{ev.preventDefault();run(document.getElementById('pw').value,document.getElementById('rm').checked)});
+const saved=localStorage.getItem('astral.pw');if(saved)run(saved,true);
+</script></body></html>
